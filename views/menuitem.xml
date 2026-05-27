@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="school_menu"
+        name="school management"
+        sequence="10"/>
+        <menuitem
+            id="student_menu"
+            name="student"
+            sequence="10" action="student_action" parent="school_menu" />
+        <menuitem
+            id="teacher_menu"
+            name="teacher"
+            sequence="10" action="teacher_action" parent="school_menu" />
+        <menuitem
+            id="schools_menu"
+            name="schools"
+            sequence="10" action="schools_action" parent="school_menu"/>
+</odoo>

@@ -1,0 +1,51 @@
+
+<odoo>
+<record id="schools_view_form" model="ir.ui.view">
+  <field name="name">schools.view.form</field>
+  <field name="model">school.schools</field>
+  <field name="arch" type="xml">
+    <form string="">
+      <sheet>
+        <group>
+        <field name="s_name" />
+        <field name="owner_name" />
+        <field name="email" />
+        <field name="c_number" />
+        <field name="address" />
+          
+        </group>
+      </sheet>
+    </form>
+  </field>
+</record>
+
+
+
+<!-- list view -->
+
+
+  <record id="schools_view_tree" model="ir.ui.view">
+    <field name="name">schools.view.tree</field>
+    <field name="model">school.schools</field>
+    <field name="arch" type="xml">
+      <list >
+      <field name="s_name" />
+      <field name="owner_name" />
+      <field name="email" />
+      <field name="c_number" />
+      <field name="address" />
+        
+      </list>
+    </field>
+  </record>
+
+  <!-- action view  -->
+
+  <record id="schools_action" model="ir.actions.act_window">
+    <field name="name">schools</field>
+    <field name="res_model">school.schools</field>
+    <field name="view_mode">list,form</field>
+
+  </record>
+
+</odoo>
