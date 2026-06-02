@@ -7,15 +7,44 @@
                 <form string="">
                     <sheet>
                         <group>
-                            <field name="name" />
-                            <field name="f_name" />
-                            <field name="l_name" />
-                            <field name="age" />
-                            <field name="subject" />
-                            <field name="email" />
-                            <field name="m_number" />
-                            <field name="subject_desc" />
-                    
+                            <group display="inline-block mr-4">
+                                <div class="oe_title d-flex">
+                                    <h3>
+                                        Name Information
+                                        
+                                    </h3>
+                                </div>
+                                <group>     
+                                    <field name="name" required="1"/>
+                                    <field name="first_Name" />
+                                    <field name="last_Name" />
+                                    <field name="age" />
+                                </group>
+                            </group>
+                            <group display="inline-block mr-4">
+                                <div class="oe_title">
+                                    <h3>
+                                        Personal Information
+                                    </h3>
+                                </div>
+                                <group> 
+                                    <field name="email" required="1"/>
+                                    <field name="mobile_Number" required="1" />
+                                </group>
+                            </group>
+                            <group display="inline-block mr-4">
+                                <div class="oe_title">
+                                    <h3>
+                                        Subject Information
+                                    </h3>
+                                </div>
+                                <group>
+                                    <field name="subject" />
+                                    <field name="subject_Description" />
+                                    <field name="teachers_id" widget="many2many_tags" />
+                                </group>
+
+                            </group>    
                         </group>
                     </sheet>
                 </form>
@@ -33,13 +62,14 @@
             <field name="arch" type="xml">
             <list>
                 <field name="name" />
-                <field name="f_name" />
-                <field name="l_name" />
+                <field name="first_Name" />
+                <field name="last_Name" />
                 <field name="age" />
                 <field name="subject" />
                 <field name="email" />
-                <field name="m_number" />
-                <field name="subject_desc" />
+                <field name="mobile_Number" />
+                <field name="subject_Description" />
+                <field name="teachers_id" />
                     
             </list>
             </field>

@@ -7,11 +7,12 @@
     <form string="">
       <sheet>
         <group>
-        <field name="s_name" />
-        <field name="owner_name" />
+        <field name="name" />
+        <field name="owner_Name" />
         <field name="email" />
-        <field name="c_number" />
+        <field name="contact_Number" />
         <field name="address" />
+        <field name="schools_id" widget="many2many_tags" />
           
         </group>
       </sheet>
@@ -29,11 +30,12 @@
     <field name="model">school.schools</field>
     <field name="arch" type="xml">
       <list >
-      <field name="s_name" />
-      <field name="owner_name" />
+      <field name="name" />
+      <field name="owner_Name" />
       <field name="email" />
-      <field name="c_number" />
+      <field name="contact_Number" />
       <field name="address" />
+      <field name="schools_id" />
         
       </list>
     </field>

@@ -4,15 +4,72 @@
   <field name="model">school.student</field>
   <field name="arch" type="xml">
     <form string="">
+     
+      <header>
+        <field name="state" widget="statusbar" statusbar_visible="draft,admitted,passed,failed"/> 
+
+        <button name="action_admit"
+                string="Admit"
+                type="object"
+                class="btn-primary"
+                invisible="state != 'draft'"/>
+
+        <button name="action_pass"
+                string="Pass"
+                type="object"
+                class="btn-success"
+                invisible="state != 'admitted'"/>
+
+        <button name="action_fail"
+                string="Fail"
+                type="object"
+                class="btn-danger"
+                invisible="state != 'admitted'"/>
+      </header>
       <sheet>
-        <group>
-          <field name="name" />
-          <field name="f_name" />
-          <field name="l_name" />
-          <field name="age" />
-          <field name="email" />
-          <field name="m_number" />
-          <field name="description" />
+        <group class="d-flex flex-row">
+          <group display="inline-block mr-4">
+          <div class="oe_title d-flex">
+            <h3>
+              Name Information
+            </h3>
+          </div>
+            <group>
+              <field name="name" required="1"/>
+              <field name="father_Name" />
+              <field name="last_Name" />
+              <field name="age" />
+              <field name="age_Status"/>
+              <field name="description" />
+            </group>
+          </group>
+          <group display="inline-block mr-4">
+            <div class="oe_title">
+              <h3>
+                Personal Information
+              </h3>
+            </div>
+            <group>
+              <field name="email"   required="1"/>
+              <field name="mobile_Number" required="1"/>
+              <field name="student_id" />
+            </group>
+            
+          </group>
+
+          <group display="inline-block mr-4">
+              <div class="oe_title">
+                <h3>
+                  Fees
+                </h3>
+              </div>
+              <group>
+              <field name="total_Fees" />
+              <field name="paid_Fees" />
+              <field name="remaining_Fees" />
+              </group>    
+          </group>       
+          
         </group>
 
       </sheet>
@@ -30,12 +87,18 @@
   <field name="arch" type="xml">
   <list>
           <field name="name" />
-          <field name="f_name" />
-          <field name="l_name" />
-          <field name="age" />
+          <field name="father_Name" />
+          <field name="last_Name" />
+          
           <field name="email" />
-          <field name="m_number" />
+          <field name="mobile_Number" />
           <field name="description" />
+          <field name="total_Fees" />
+          <field name="paid_Fees" />
+          <field name="remaining_Fees" />
+          <field name="student_id" />
+          <field name="age" />
+          <field name="age_Status"/>
   </list>
   </field>
 </record>
@@ -49,3 +112,6 @@
     <field name="view_mode">list,form</field>    
   </record>
 </odoo>
+
+
+
